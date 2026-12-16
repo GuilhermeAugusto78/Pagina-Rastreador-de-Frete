@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rastrear Pedido | Loja Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabeçalho da loja -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" aria-label="Página inicial da loja">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Cubo isométrico geométrico com recortes arredondados -->
+          <path
+            d="M29.2 7.6C30.9 6.6 33.1 6.6 34.8 7.6L51.2 17.1C52.9 18.1 54 19.9 54 21.9V42.1C54 44.1 52.9 45.9 51.2 46.9L34.8 56.4C33.1 57.4 30.9 57.4 29.2 56.4L12.8 46.9C11.1 45.9 10 44.1 10 42.1V21.9C10 19.9 11.1 18.1 12.8 17.1L29.2 7.6Z"
+            fill="#261A66"
+          />
+          <!-- Face superior (recorte em U para o nordeste) -->
+          <path
+            d="M37 10.5L26 16.8C22.2 19 22.2 23.2 26 25.4C29.8 27.6 35.8 27.6 39.6 25.4L50.5 19.1"
+            stroke="#FFFFFF"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M42.5 13.7L33 19.2C31.2 20.2 31.2 22 33 23C34.8 24 37.6 24 39.4 23L48.5 17.8"
+            fill="#FFFFFF"
+          />
+          <!-- Face esquerda (arco em U invertido) -->
+          <path
+            d="M10.2 24.5C15.5 22.2 22 25.2 25.5 31.5C28 36 28.5 41.2 28.5 46.5V56"
+            stroke="#FFFFFF"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M14.5 47.8V39.2C14.5 35.2 17.4 33.4 20.6 35.2C22.6 36.4 23.8 39.1 23.8 42.2V53.2"
+            fill="#FFFFFF"
+          />
+          <!-- Face direita (arco aberto para a direita) -->
+          <path
+            d="M53.8 26.5L44.5 31.9C38.5 35.4 36.2 42.8 39.5 48.2C41.8 52 46.5 52.8 51.5 49.9"
+            stroke="#FFFFFF"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M54 34.2L47.5 37.9C45 39.3 44.2 42.2 45.6 44.2C46.8 45.9 49.4 45.9 52 44.4L54 43.2"
+            fill="#FFFFFF"
+          />
+        </svg>
+      </a>
+
+      <form class="header-search" role="search" id="headerSearchForm">
+        <input
+          type="search"
+          class="header-search-input"
+          placeholder="O que está buscando?"
+          aria-label="O que está buscando?"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </form>
+
+      <nav class="header-actions" aria-label="Ações do cliente">
+        <a href="#conta" class="header-action account-action">
+          <span class="action-overline">Entrar / Cadastrar</span>
+          <span class="action-label">
+            Minha conta
+            <svg viewBox="0 0 20 20" fill="currentColor" class="chevron-icon" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </span>
+        </a>
+
+        <span class="action-divider" aria-hidden="true"></span>
+
+        <a href="#rastrear" class="header-action track-action is-active">
+          <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13" rx="1.5" />
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+          <span class="action-label">Rastrear Pedido</span>
+        </a>
+
+        <span class="action-divider" aria-hidden="true"></span>
+
+        <a href="#carrinho" class="header-action cart-action">
+          <div class="cart-icon-wrap">
+            <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+          <span class="action-label">Carrinho</span>
+        </a>
+      </nav>
+    </div>
+    <div class="header-gradient-bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="main-content" id="rastrear">
+    <section class="tracking-section" aria-labelledby="trackingHeading">
+      <h1 id="trackingHeading" class="page-title">Rastreie seu pedido</h1>
+
+      <!-- Card do formulário de rastreio -->
+      <div class="tracking-card">
+        <form id="trackingForm" class="tracking-form" novalidate>
+          <div class="form-group">
+            <label for="trackingCode" class="form-label">Número de rastreamento</label>
+            <input
+              type="text"
+              id="trackingCode"
+              name="trackingCode"
+              class="form-input"
+              placeholder="Ex: BR269626206752Q"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="courierSelect" class="form-label">Transportadora <span class="label-optional">(opcional)</span></label>
+            <select id="courierSelect" name="courier" class="form-select">
+              <option value="">Detecção automática</option>
+              <option value="spx-br">SPX Express (Shopee Brasil)</option>
+              <option value="brazil-correios">Correios</option>
+              <option value="jadlog">Jadlog</option>
+              <option value="loggi">Loggi</option>
+            </select>
+          </div>
+
+          <p id="formError" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" id="trackButton" class="btn-track">
+            <span class="btn-text">Rastrear</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- Bloco informativo para teste no portfólio -->
+        <div class="portfolio-test-box" role="note" aria-label="Código real para teste">
+          <p class="portfolio-test-text">
+            Use este código de rastreio verdadeiro para testar a aplicação ou utilize qualquer outro código verdadeiro para testar o rastreio de pedido:
+          </p>
+          <div class="portfolio-test-actions">
+            <button type="button" class="demo-chip" data-demo-code="BR269626206752Q">
+              <strong>BR269626206752Q</strong>
+              <span>Testar agora</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-attribution">
+          <span id="providerLabel">Powered by TrackFlow API</span>
+        </div>
+      </div>
+
+      <!-- Resultado exibido abaixo do card, igual ao layout de referência -->
+      <div id="trackingResult" class="tracking-result is-hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- Faixa de benefícios -->
+    <section class="benefits-section" aria-label="Diferenciais da loja">
+      <div class="benefits-grid">
+        <article class="benefit-item">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="7" width="16" height="26" rx="2.5" stroke="#261A66" stroke-width="2" />
+              <line x1="12" y1="29" x2="16" y2="29" stroke="#261A66" stroke-width="2" stroke-linecap="round" />
+              <rect x="16" y="12" width="18" height="12" rx="2" fill="#FFFFFF" stroke="#EF5F18" stroke-width="2" />
+              <line x1="16" y1="16.5" x2="34" y2="16.5" stroke="#EF5F18" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h2>Compra Segura</h2>
+            <p>Ambiente seguro para pagamentos online</p>
+          </div>
+        </article>
+
+        <article class="benefit-item">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 10H10L13.5 25H29L32 14H15" stroke="#261A66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="15" cy="30.5" r="2.2" fill="#261A66" />
+              <circle cx="27" cy="30.5" r="2.2" fill="#261A66" />
+              <path d="M23 7V13H29" stroke="#EF5F18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 13L29 7" stroke="#EF5F18" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h2>Satisfação ou Reembolso</h2>
+            <p>Caso haja algo, devolvemos seu dinheiro com velocidade</p>
+          </div>
+        </article>
+
+        <article class="benefit-item">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="4" y1="15" x2="10" y2="15" stroke="#EF5F18" stroke-width="2" stroke-linecap="round" />
+              <line x1="6" y1="19.5" x2="10" y2="19.5" stroke="#EF5F18" stroke-width="2" stroke-linecap="round" />
+              <line x1="4" y1="24" x2="10" y2="24" stroke="#EF5F18" stroke-width="2" stroke-linecap="round" />
+              <rect x="12" y="12" width="14" height="14" rx="1.5" stroke="#261A66" stroke-width="2" />
+              <path d="M26 16H31.5L35 20V26H26V16Z" stroke="#261A66" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="16.5" cy="28" r="2.5" fill="#FFFFFF" stroke="#261A66" stroke-width="2" />
+              <circle cx="30.5" cy="28" r="2.5" fill="#FFFFFF" stroke="#261A66" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h2>Frete Grátis</h2>
+            <p>Envio rápido e acompanhado com código de rastreio</p>
+          </div>
+        </article>
+
+        <article class="benefit-item">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 17V30C8 31.1 8.9 32 10 32H30C31.1 32 32 31.1 32 30V17L20 25L8 17Z" stroke="#261A66" stroke-width="2" stroke-linejoin="round" />
+              <path d="M8 17L20 9L32 17" stroke="#261A66" stroke-width="2" stroke-linejoin="round" />
+              <path d="M20 18.5C20 18.5 16.5 16.2 16.5 13.8C16.5 12.6 17.5 11.7 18.7 11.7C19.4 11.7 19.8 12.1 20 12.5C20.2 12.1 20.6 11.7 21.3 11.7C22.5 11.7 23.5 12.6 23.5 13.8C23.5 16.2 20 18.5 20 18.5Z" stroke="#EF5F18" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h2>Suporte Profissional</h2>
+            <p>Equipe de extrema qualidade a semana toda</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="currentYear"></span> Sua Loja Online — Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
