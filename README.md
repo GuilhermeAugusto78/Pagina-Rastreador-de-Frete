@@ -1,3 +1,5 @@
+<img src="assets/preview.png" alt="foto do começo da pagina" />
+
 # Página de Rastreio de Pedidos — E-commerce
 
 Página de rastreamento de pedidos para loja online, com consulta por código, linha do tempo de status, histórico de eventos e mapa do destino. Projeto de portfólio de desenvolvimento de e-commerce.
